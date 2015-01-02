@@ -1,3 +1,8 @@
+
+
+***
+
+
 ### **Dispatcher.Create** (static method)
 
 Turns the input object into an event dispatcher.
@@ -32,6 +37,7 @@ var handler = function(inEvent)
 {
    console.log(inEvent);
 };
+
 Dispatcher.Create(jq);
 Dispatcher.Listen(jq, "Interaction", handler);
 ```
@@ -42,7 +48,7 @@ Dispatcher.Listen(jq, "Interaction", handler);
 
 ### **Dispatcher.Dispatch** (static method)
 
-Calls all handlers registered under the specified event type, passing in the supplied event object as the single argument
+Calls all handlers registered under the specified event type with the dispatcher, passing in the supplied event object as the single argument
 
 **Inputs**: Dispatcher (object), Event Type (string), Event Object (object)
 
@@ -55,6 +61,7 @@ var handler = function(inEvent)
 {
    console.log(inEvent);
 };
+
 Dispatcher.Create(jq);
 Dispatcher.Listen(jq, "Interaction", handler);
 Dispatcher.Dispatch(jq, "Interaction", {testProperty:true});
@@ -65,9 +72,9 @@ Dispatcher.Dispatch(jq, "Interaction", {testProperty:true});
 ***
 
 
-### **Dispatcher.Dispatch** (static method)
+### **Dispatcher.Unlisten** (static method)
 
-Calls all handlers registered under the specified event type, passing in the supplied event object as the single argument
+Removes the handler from the dispatcher registered under the event type
 
 **Inputs**: Dispatcher (object), Event Type (string), Event Object (object)
 
@@ -80,8 +87,13 @@ var handler = function(inEvent)
 {
    console.log(inEvent);
 };
+
 Dispatcher.Create(jq);
 Dispatcher.Listen(jq, "Interaction", handler);
 Dispatcher.Dispatch(jq, "Interaction", {testProperty:true});
 /* the console will output '{testProperty:true}' */
+
+Dispatcher.Unlisten(jq, "Interaction", handler);
+Dispatcher.Dispatch(jq, "Interaction", {testProperty:true});
+/* nothing will happen */
 ```
