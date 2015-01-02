@@ -16,7 +16,7 @@ Dispatcher.Create(jq);
 
 ### **Dispatcher.Listen** (static)
 
-Registers an event handler with the dispatcher under the specified event name.
+Registers an event handler _with_ the dispatcher _under_ the specified event name.
 
 **Inputs**: Dispatcher (object), Event Type (string), Handler (function)
 
@@ -27,7 +27,7 @@ Registers an event handler with the dispatcher under the specified event name.
 var jq = $("body");
 var handler = function(inEvent)
 {
-console.log(inEvent);
+   console.log(inEvent);
 };
 Dispatcher.Create(jq);
 Dispatcher.Listen(jq, "Interaction", handler);
