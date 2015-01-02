@@ -7,8 +7,8 @@ Turns the input object into an event dispatcher.
 **Output**: Dispatcher (object) a reference to the newly created dispatcher object
 
 **Example**:
-`var jq = $("body");
-Dispatcher.Create(jq); /* jq can now dispatch events */`
+```var jq = $("body");
+Dispatcher.Create(jq); /* jq can now dispatch events */```
 
 
 ### **Dispatcher.Listen** (static)
@@ -20,7 +20,7 @@ Registers an event handler with the dispatcher under the specified event name.
 **Output**: (void)
 
 **Example**:
-`var jq = $("body");
+```var jq = $("body");
 Dispatcher.Create(jq);
 Dispatcher.Listen(jq, "Interaction", function(inEvent){console.log(inEvent);});
-`
+```
