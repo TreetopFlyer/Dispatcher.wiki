@@ -7,11 +7,9 @@ Turns the input object into an event dispatcher.
 **Output**: a reference to the newly created dispatcher object
 
 **Example**:
-`
-var jq = $("body");
+`var jq = $("body");`
+`Dispatcher.Create(jq);`
 
-Dispatcher.Create(jq);
-`
 
 
 
