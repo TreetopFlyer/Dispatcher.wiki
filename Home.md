@@ -2,10 +2,25 @@
 
 Turns the input object into an event dispatcher.
 
-**Inputs**: object
+**Inputs**: Object (object) some object to be used as a dispatcher
 
-**Output**: a reference to the newly created dispatcher object
+**Output**: Dispatcher (object) a reference to the newly created dispatcher object
 
 **Example**:
 `var jq = $("body");
 Dispatcher.Create(jq); /* jq can now dispatch events */`
+
+
+### **Dispatcher.Listen** (static)
+
+Registers an event handler with the dispatcher under the specified event name.
+
+**Inputs**: Dispatcher (object), Event Type (string), Handler (function)
+
+**Output**: (void)
+
+**Example**:
+`var jq = $("body");
+Dispatcher.Create(jq);
+Dispatcher.Listen(jq, "Interaction", function(inEvent){console.log(inEvent);});
+`
