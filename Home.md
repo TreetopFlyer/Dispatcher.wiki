@@ -8,8 +8,4 @@ Turns the input object into an event dispatcher.
 
 **Example**:
 `var jq = $("body");
-Dispatcher.Create(jq);`
-
-
-
-
+Dispatcher.Create(jq); /* jq can now dispatch events */`
